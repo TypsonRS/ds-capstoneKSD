@@ -1,48 +1,33 @@
-"""AgroRestore AI - Streamlit web app.
-
-Run from PROJECT_DATA_SCIENCE (or double-click run_app.bat):
-    venv\\Scripts\\python.exe -m streamlit run app\\streamlit_app.py
-"""
-
-import threading
+import sys
+from pathlib import Path
 
 import streamlit as st
 
-from common import load_cnn, load_models, load_points, load_site_patches
+APP_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(APP_DIR))          # lets pages do "import adapt"
 
-st.set_page_config(page_title="AgroRestore AI", page_icon=":material/eco:", layout="wide")
+st.set_page_config(page_title="AgroRestore AI", page_icon="🌱", layout="wide")
 
+# (file inside app_pages, menu title, icon)
+PAGES = [
+    ("overview.py",         "Overview",         "🏠"),
+    ("explore.py",          "Explore data",     "🔎"),
+    ("models.py",           "Models",           "🤖"),
+    ("opportunity_map.py",  "Opportunity map",  "🗺️"),
+    ("interactive_map.py",  "Interactive map",  "🛰️"),
+    ("new_region.py",       "New region",       "📍"),
+    ("cost_return.py",      "Cost & return",    "💰"),
+]
 
-@st.cache_resource(show_spinner=False)
-def _warm_up():
-    """Load the trained models and the CNN image patches in the background, once per server start, while the
-    first page is shown. The "Score a site" and "Score a new region" pages then open without waiting."""
-    def work():
-        try:
-            load_models()
-            cnn = load_cnn()
-            load_site_patches(len(load_points()), len(cnn["channels"]), cnn["radius"])
-        except Exception:                # the pages load (and report) the files themselves if this fails
-            pass
+pages = [
+    st.Page(f"app_pages/{fname}", title=title, icon=icon)
+    for fname, title, icon in PAGES
+    if (APP_DIR / "app_pages" / fname).exists()
+]
 
-    t = threading.Thread(target=work, name="warm-up", daemon=True)
-    t.start()
-    return t
+if not pages:
+    st.error("No pages found in app/app_pages/.")
+    st.stop()
 
-
-_warm_up()
-
-page = st.navigation(
-    [
-        st.Page("app_pages/overview.py", title="Overview", icon=":material/home:", default=True),
-        st.Page("app_pages/opportunity_map.py", title="Opportunity map", icon=":material/map:"),
-        st.Page("app_pages/explore.py", title="Explore the data", icon=":material/query_stats:"),
-        st.Page("app_pages/models.py", title="Model performance", icon=":material/model_training:"),
-        st.Page("app_pages/cost_return.py", title="Cost and return", icon=":material/payments:"),
-        st.Page("app_pages/predict.py", title="Score a site", icon=":material/psychology:"),
-        st.Page("app_pages/new_region.py", title="Score a new region", icon=":material/travel_explore:"),
-    ],
-    position="top",
-)
-
-page.run()
+st.sidebar.markdown("### 🌱 AgroRestore AI")
+st.navigation(pages).run()

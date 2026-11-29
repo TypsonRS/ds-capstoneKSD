@@ -1,0 +1,5 @@
+certs/
+streamlit.log
+.venv/
+__pycache__/
+*.pyc
