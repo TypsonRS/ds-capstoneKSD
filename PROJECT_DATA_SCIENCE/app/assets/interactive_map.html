@@ -153,7 +153,7 @@
 </head>
 <body>
     
-    <div style='position:fixed;bottom:30px;right:20px;z-index:9999;background:white;padding:10px 14px;border-radius:8px;box-shadow:0 0 8px rgba(0,0,0,.3);font-size:13px;max-width:290px'><b>Random Forest</b><br><small>Click anywhere on the map for the scores of every model</small><hr style='margin:5px 0'><div><span style='color:#d73027'>&#9679;</span> Low potential: 5,548 km&sup2;</div><div><span style='color:#fee08b'>&#9679;</span> Uncertain: 1,465 km&sup2;</div><div><span style='color:#1a9850'>&#9679;</span> High potential: 6,228 km&sup2;</div></div>
+    <div style='position:fixed;bottom:30px;right:20px;z-index:9999;background:white;padding:10px 14px;border-radius:8px;box-shadow:0 0 8px rgba(0,0,0,.3);font-size:13px;max-width:290px'><b>CNN (2D patches)</b><br><small>Best model by spatial-CV F1 macro</small><hr style='margin:5px 0'><div><span style='color:#d73027'>&#9679;</span> Low potential: 4,676 km&sup2;</div><div><span style='color:#fee08b'>&#9679;</span> Uncertain: 2,308 km&sup2;</div><div><span style='color:#1a9850'>&#9679;</span> High potential: 6,258 km&sup2;</div></div>
     <style>.leaflet-image-layer{image-rendering:pixelated}</style>
     
             <div class="folium-map" id="map_abc4b1065163114e9e3349054265cb1c" ></div>
@@ -1056,13 +1056,13 @@
                     "OpenTopoMap" : tile_layer_80a8ba7324ae706ebf2b67cd7b41612d,
                 },
                 overlays :  {
-                    "Random Forest: probability of high potential" : image_overlay_db8cb6d6c53c5c4dfc3533efcd0beac0,
+                    "CNN (2D patches): probability of high potential" : image_overlay_db8cb6d6c53c5c4dfc3533efcd0beac0,
                     "Logistic Regression: probability of high potential" : image_overlay_49d18b7fbde8dbc1a909cc7154a642e0,
                     "XGBoost: probability of high potential" : image_overlay_703e60d01168c8962ad4edf3df2f12e3,
                     "CNN (2D patches): probability of high potential" : image_overlay_ed50db01a7d695b5caecdab9a4c41df4,
-                    "Random Forest: tiers (Low potential 5,548 km2, Uncertain 1,465 km2, High potential 6,228 km2)" : image_overlay_feca5096c4e16cf1ff0e36da86a83bc3,
+                    "CNN (2D patches): tiers (Low potential 4,676 km2, Uncertain 2,308 km2, High potential 6,258 km2)" : image_overlay_feca5096c4e16cf1ff0e36da86a83bc3,
                     "Country borders" : geo_json_1e7cf962d72532d8c70af64e7691fd50,
-                    "Random Forest: average per hexagon" : geo_json_bbc501f13d158086f1067353b188d942,
+                    "CNN (2D patches): average per hexagon" : geo_json_bbc501f13d158086f1067353b188d942,
                     "Study area (AOI)" : geo_json_ea4d9b86359eb38dffb58c5fbcb16a8b,
                 },
             };

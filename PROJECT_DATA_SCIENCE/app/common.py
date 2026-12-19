@@ -30,7 +30,7 @@ REGION = "Centrale Region, Togo"
 AOI_KM2 = 13_242                       # study frame area printed by the notebook (sum of the tier areas)
 HIGH_T, LOW_T = 0.60, 0.40             # tiers: >= 0.60 high | <= 0.40 low | in between uncertain
 LABEL_LOW, LABEL_HIGH = -0.000726, 0.000898   # ndvi_trend quantiles (30% / 70%) used for the labels
-BEST_MODEL = "Random Forest"           # chosen on spatial-CV F1 macro
+BEST_MODEL = "CNN (2D patches)"       # chosen on spatial-CV F1 macro
 
 MODEL_COLS = {
     "Random Forest": "opportunity_random_forest",
@@ -69,13 +69,13 @@ TIER_COLORS = ["#d73027", "#fee08b", "#1a9850"]
 
 # Results printed by the notebook (section 7b, tuned with spatial CV) -------------------------
 TUNED_RESULTS = pd.DataFrame(
-    {"CV F1 macro":   [0.738, 0.733, 0.666, 0.729],
-     "Test accuracy": [0.760, 0.761, 0.708, 0.767],
-     "Test F1 macro": [0.760, 0.761, 0.707, 0.767],
-     "Test ROC-AUC":  [0.842, 0.845, 0.774, 0.836],
-     "Test PR-AUC":   [0.818, 0.822, 0.727, 0.776],
-     "Training time (s)": [1576, 554, 105, 1842]},
-    index=pd.Index(["Random Forest", "XGBoost", "Logistic Regression", "CNN (2D patches)"], name="Model"))
+    {"CV F1 macro":   [0.702, 0.640, 0.703, 0.708],
+     "Test accuracy": [0.699, 0.639, 0.708, 0.694],
+     "Test F1 macro": [0.699, 0.638, 0.708, 0.694],
+     "Test ROC-AUC":  [0.785, 0.687, 0.783, 0.752],
+     "Test PR-AUC":   [0.760, 0.622, 0.757, 0.692],
+     "Training time (s)": [1688, 106, 503, 2037]},
+    index=pd.Index(["Random Forest", "Logistic Regression", "XGBoost", "CNN (2D patches)"], name="Model"))
 
 # Permutation importance printed by the notebook (section 9, drop in F1 macro on held-out blocks)
 PERM_IMPORTANCE = pd.DataFrame(
