@@ -1,13 +1,13 @@
 ,value,type
-precipitation,643.902,yearly mean 2006-2025
-tmean,28.974,yearly mean 2006-2025
-tmin,22.309,yearly mean 2006-2025
-tmax,35.64,yearly mean 2006-2025
-soil_moisture,17.033,yearly mean 2006-2025
-burned_area,341.749,yearly mean 2006-2025
-ndvi,0.267,yearly mean 2006-2025
-ndvi_std,0.1,yearly mean 2006-2025
-ndvi_resilience,2.512,yearly mean 2006-2025
+precipitation,1353.735,yearly mean 2005-2024
+tmean,27.011,yearly mean 2005-2024
+tmin,21.216,yearly mean 2005-2024
+tmax,32.806,yearly mean 2005-2024
+soil_moisture,155.387,yearly mean 2005-2024
+burned_area,1958.099,yearly mean 2005-2024
+ndvi,0.547,yearly mean 2005-2024
+ndvi_std,0.145,yearly mean 2005-2024
+ndvi_resilience,3.585,yearly mean 2005-2024
 soc,8.189,static (sampled points)
 ph,5.842,static (sampled points)
 elevation,366.127,static (sampled points)
