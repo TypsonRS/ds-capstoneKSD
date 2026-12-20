@@ -1,0 +1,4 @@
+Weighting,Spearman rho vs paper,Top-15 sites in common,Sites with ROI > 0,Sites where agriculture is best,Median best ROI
+Score-weighted (paper),1.0,15,17,141,-0.3575478435406635
+No weighting (score = 1),0.3236611156299499,6,125,141,0.3770912556895715
+Constant weighting (mean score),0.3236611156299499,6,0,141,-0.34213507573239466
